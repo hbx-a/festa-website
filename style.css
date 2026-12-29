@@ -104,6 +104,12 @@ input::placeholder { color: #6d6a70; font-weight: 400; }
 .wish { margin: auto 0 0; padding-top: 2.5rem; color: var(--gold); font-size: 1.5rem; font-weight: 600; }
 .found .logo { width: 6.5rem; margin-bottom: 1.25rem; }
 
+/* phone, while typing: see app.js */
+.typing .logo, .typing .event, .typing h1, .typing .wish, .typing #lights { display: none; }
+.typing main { padding-top: 1rem; }
+.typing #status { margin: .5rem 0; }
+button { touch-action: manipulation; }
+
 @media (prefers-reduced-motion: reduce) {
   .bulb, #map .star, #map .glow { animation: none; }
 }

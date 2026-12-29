@@ -1,6 +1,8 @@
 (() => {
   const { people } = window.PLAN;
   const $ = id => document.getElementById(id);
+  const input = $("kerko");
+  const phone = matchMedia("(max-width: 600px), (pointer: coarse)");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- search ---------- */
@@ -13,7 +15,7 @@
   const matches = (key, typed) => typed.every(w => key.some(k => k.startsWith(w)));
 
   function find() {
-    const typed = words($("name").value);
+    const typed = words(input.value);
     if (typed.join("").length < 2) return null;
     // exact first names first, then first names that begin this way, then surnames
     const rank = p => p.key[0] === typed[0] ? 0 : p.key[0].startsWith(typed[0]) ? 1 : 2;
@@ -36,7 +38,20 @@
       "Nuk e gjetëm këtë emër. Provo vetëm emrin ose vetëm mbiemrin.";
   }
 
-  $("name").addEventListener("input", showMatches);
+  input.addEventListener("input", showMatches);
+
+  // On phones the keyboard covers half the screen, so while typing the logo and title
+  // step aside and the field moves to the top. This stays on after the field loses
+  // focus if there is text, otherwise the names would move away under the finger.
+  const typing = on => document.body.classList.toggle("typing", on);
+  input.addEventListener("focus", () => {
+    if (!phone.matches || document.body.classList.contains("typing")) return;
+    typing(true);
+    scrollTo(0, 0);
+    // the browser may scroll once more when the keyboard has opened
+    window.visualViewport?.addEventListener("resize", () => scrollTo(0, 0), { once: true });
+  });
+  input.addEventListener("blur", () => { if (!input.value) typing(false); });
   $("form").addEventListener("submit", e => {
     e.preventDefault();
     const found = find();
@@ -48,10 +63,11 @@
   /* ---------- result ---------- */
   function open(person) {
     history.pushState({ open: true }, ""); // the phone's back button returns to the search
-    $("name").blur();
+    input.blur();
     $("who").textContent = person.name;
     $("number").textContent = person.table;
     drawMap(person.table);
+    typing(false);
     toggle(true);
     $("who").focus({ preventScroll: true });
     scrollTo(0, 0);
@@ -63,11 +79,12 @@
     document.body.classList.toggle("found", found);
   }
   function reset() {
-    $("name").value = "";
+    input.value = "";
     showMatches();
     toggle(false);
+    typing(false);
     rockets = [];
-    $("name").focus();
+    if (!phone.matches) input.focus(); // do not pop up the keyboard
   }
   addEventListener("popstate", reset);
 
@@ -141,8 +158,11 @@
 
   const canvas = $("sky"), ctx = canvas.getContext("2d");
   function resize() {
+    // the keyboard and address bar only change the height: keep the canvas as it is
+    if (innerWidth === W && innerHeight <= H) return;
     const d = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
+    canvas.style.height = H + "px";
     canvas.width = W * d; canvas.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
     const n = Math.min(110, Math.round(W * H / 7000));
@@ -166,6 +186,7 @@
     const dt = Math.min((now - last) / 1000, .05);
     last = now;
     ctx.clearRect(0, 0, W, H);
+    if (document.body.classList.contains("typing")) return requestAnimationFrame(frame); // keep typing smooth
     ctx.fillStyle = "#fff";
     for (const f of flakes) {
       f.y += (14 + f.r * 16) * dt;
