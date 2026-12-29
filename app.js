@@ -1,5 +1,5 @@
 (() => {
-  const { tables, people } = window.PLAN;
+  const { people } = window.PLAN;
   const $ = id => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -9,20 +9,15 @@
     .replace(/[^a-z]+/g, " ").trim().split(" ").filter(Boolean);
   const index = people.map(([name, table]) => ({ name, table, key: words(name) }));
 
-  // The site only knows "Arent D.", so a typed surname is compared by its first letters.
-  function matches(key, typed) {
-    const fits = (first, rest) => key[0].startsWith(first) &&
-      rest.every(w => key.slice(1).some(k => w.startsWith(k) || k.startsWith(w)));
-    if (fits(typed[0], typed.slice(1))) return true;
-    const last = typed.length - 1; // surname typed first
-    return last > 0 && typed[last].length > 1 && fits(typed[last], typed.slice(0, last));
-  }
+  // Every typed word must begin one of the person's names, in any order.
+  const matches = (key, typed) => typed.every(w => key.some(k => k.startsWith(w)));
 
   function find() {
     const typed = words($("name").value);
     if (typed.join("").length < 2) return null;
-    const exact = p => (p.key[0] === typed[0] ? 0 : 1);
-    return index.filter(p => matches(p.key, typed)).sort((a, b) => exact(a) - exact(b));
+    // exact first names first, then first names that begin this way, then surnames
+    const rank = p => p.key[0] === typed[0] ? 0 : p.key[0].startsWith(typed[0]) ? 1 : 2;
+    return index.filter(p => matches(p.key, typed)).sort((a, b) => rank(a) - rank(b));
   }
 
   function showMatches() {
@@ -38,7 +33,7 @@
     $("status").textContent =
       found === null ? "" :
       found.length ? "Zgjidh emrin tënd" :
-      "Nuk e gjetëm këtë emër. Provo vetëm emrin, pa mbiemër.";
+      "Nuk e gjetëm këtë emër. Provo vetëm emrin ose vetëm mbiemrin.";
   }
 
   $("name").addEventListener("input", showMatches);
@@ -56,7 +51,6 @@
     $("name").blur();
     $("who").textContent = person.name;
     $("number").textContent = person.table;
-    $("group").textContent = tables[person.table];
     drawMap(person.table);
     toggle(true);
     $("who").focus({ preventScroll: true });

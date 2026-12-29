@@ -89,8 +89,7 @@ input::placeholder { color: #6d6a70; font-weight: 400; }
 
 #who { margin: 0; color: var(--gold); font-size: 1.9rem; line-height: 1.15; overflow-wrap: anywhere; }
 .lead { margin: .3rem 0 0; }
-#number { margin: .1em 0 0; font-size: 8.5rem; font-weight: 700; line-height: .85; text-shadow: 0 0 45px #ff561ecc; }
-#group { margin: .2rem 0 1rem; font-size: 1.35rem; font-weight: 600; text-wrap: balance; }
+#number { margin: .1em 0 1.5rem; font-size: 8.5rem; font-weight: 700; line-height: .85; text-shadow: 0 0 45px #ff561ecc; }
 #map { display: block; width: 100%; height: auto; overflow: visible; }
 #map text { fill: var(--candle); font-size: 27px; font-weight: 600; text-anchor: middle; }
 #map .table { fill: #262b3e; stroke: #b99a62; stroke-width: 2; }

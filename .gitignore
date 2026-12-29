@@ -1,4 +1,4 @@
-# Seating plans contain full names: never publish them
+# Source seating plans: not part of the website
 *.xls*
 *.ods
 *.csv
