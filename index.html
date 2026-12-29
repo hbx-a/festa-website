@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1428">
+<title>Gjej tavolinën tënde – Festa e Fundvitit 2026</title>
+<link rel="icon" href="star.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="lights" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+  <img class="logo" src="logo.png" width="404" height="293" alt="Fondi Shqiptar i Zhvillimit">
+
+  <section id="search">
+    <p class="event">Festa e Fundvitit 2026</p>
+    <h1>Gjej tavolinën tënde</h1>
+    <form id="form" autocomplete="off">
+      <label for="name">Shkruaj emrin tënd</label>
+      <input id="name" type="text" placeholder="p.sh. Arta" autocapitalize="words" autocorrect="off"
+             spellcheck="false" enterkeyhint="search" aria-describedby="status">
+    </form>
+    <p id="status" role="status"></p>
+    <ul id="matches"></ul>
+  </section>
+
+  <section id="result" hidden>
+    <h2 id="who" tabindex="-1"></h2>
+    <p class="lead">Tavolina jote është</p>
+    <p id="number"></p>
+    <p id="group"></p>
+    <svg id="map" viewBox="0 0 500 500" role="img"></svg>
+  </section>
+
+  <p class="wish">Gëzuar 2027!</p>
+</main>
+
+<noscript>Kjo faqe kërkon JavaScript.</noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

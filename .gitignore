@@ -1,0 +1,7 @@
+# Seating plans contain full names: never publish them
+*.xls*
+*.ods
+*.csv
+*.pdf
+.~lock*
+__pycache__/
